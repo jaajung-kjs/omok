@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오목 게임 - 게임방</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="room-container">
+            <!-- 헤더 -->
+            <div class="room-header">
+                <h1 id="roomTitle">게임방</h1>
+                <div class="room-info">
+                    <p>당신: <strong id="userNickname"></strong></p>
+                    <p id="gameStatus">게임 대기 중</p>
+                </div>
+                <button id="leaveRoomBtn" class="btn-danger">방 나가기</button>
+            </div>
+
+            <!-- 메인 영역 -->
+            <div class="room-main">
+                <!-- 왼쪽: 게임판 -->
+                <div class="game-section">
+                    <div class="game-info-bar">
+                        <div class="player-info">
+                            <div class="player black-player">
+                                <span class="player-badge">⚫ 흑돌</span>
+                                <span id="blackPlayer">-</span>
+                            </div>
+                            <div class="timer" id="timer">30</div>
+                            <div class="player white-player">
+                                <span class="player-badge">⚪ 백돌</span>
+                                <span id="whitePlayer">-</span>
+                            </div>
+                        </div>
+                        <div class="turn-indicator" id="turnIndicator">
+                            게임을 시작해주세요
+                        </div>
+                    </div>
+
+                    <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+                    <div class="game-controls">
+                        <button id="startGameBtn" class="btn-primary" style="display: none;">
+                            게임 시작
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 채팅 및 멤버 -->
+                <div class="side-panel">
+                    <!-- 멤버 목록 -->
+                    <div class="members-section">
+                        <h3>참가자</h3>
+                        <div id="playersList" class="members-list">
+                            <p class="empty-message">플레이어가 없습니다.</p>
+                        </div>
+                        <h3>관전자</h3>
+                        <div id="spectatorsList" class="members-list">
+                            <p class="empty-message">관전자가 없습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 채팅 -->
+                    <div class="chat-section">
+                        <h3>채팅</h3>
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input
+                                type="text"
+                                id="chatInput"
+                                placeholder="메시지를 입력하세요"
+                                maxlength="200"
+                            >
+                            <button id="sendChatBtn">전송</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/room.js"></script>
+</body>
+</html>

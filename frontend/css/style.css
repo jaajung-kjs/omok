@@ -1,0 +1,480 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 공통 컴포넌트 */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #45a049;
+}
+
+.btn-danger {
+    background: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #da190b;
+}
+
+.btn-secondary {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #0b7dda;
+}
+
+input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.error-message {
+    color: #f44336;
+    background: #ffebee;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* 닉네임 설정 페이지 */
+.nickname-container {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.nickname-container h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.nickname-container p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.nickname-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.nickname-form input {
+    flex: 1;
+}
+
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.info-box h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.info-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-box li {
+    color: #666;
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.info-box li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* 로비 페이지 */
+.lobby-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.lobby-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lobby-header h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.lobby-header p {
+    color: #666;
+}
+
+.lobby-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.lobby-actions input {
+    flex: 1;
+}
+
+.rooms-section h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.rooms-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    min-height: 200px;
+}
+
+.room-card {
+    background: #f9f9f9;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.room-card:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.room-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.room-card h3 {
+    color: #333;
+    font-size: 18px;
+}
+
+.room-card-badge {
+    background: #4CAF50;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.room-card-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.empty-message {
+    color: #999;
+    text-align: center;
+    padding: 40px;
+    grid-column: 1 / -1;
+}
+
+/* 게임방 페이지 */
+.room-container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.room-header h1 {
+    color: #333;
+    font-size: 24px;
+}
+
+.room-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+.room-main {
+    width: 100%;
+}
+
+/* 게임 영역 */
+.game-section {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 멤버 표시 영역 (바둑판 위) */
+.members-display {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.members-display .members-section {
+    flex: 1;
+}
+
+.win-record {
+    color: #666;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.game-info-bar {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.player-badge {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f44336;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.turn-indicator {
+    padding: 6px 12px;
+    background: #e3f2fd;
+    border-radius: 6px;
+    color: #1976d2;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#gameCanvas {
+    border: 2px solid #333;
+    border-radius: 5px;
+    background: #f0d9b5;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}
+
+.game-controls {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.members-section {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.members-section h3 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.members-list {
+    min-height: 60px;
+}
+
+.member-item {
+    padding: 8px;
+    background: white;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.member-item.spectator {
+    color: #999;
+}
+
+/* 채팅 */
+.chat-section {
+    width: 100%;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.chat-section h3 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.chat-messages {
+    overflow-y: auto;
+    background: white;
+    border-radius: 5px;
+    padding: 10px;
+    height: 200px;
+    margin-bottom: 10px;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #f0f0f0;
+    border-radius: 5px;
+}
+
+.chat-message-nickname {
+    font-weight: bold;
+    color: #667eea;
+    margin-right: 5px;
+}
+
+.chat-message-text {
+    color: #333;
+}
+
+.chat-input-container {
+    display: flex;
+    gap: 5px;
+}
+
+.chat-input-container input {
+    flex: 1;
+}
+
+.chat-input-container button {
+    padding: 10px 15px;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    #gameCanvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .room-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .player-info {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .timer {
+        font-size: 20px;
+        padding: 6px 12px;
+    }
+
+    .turn-indicator {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}

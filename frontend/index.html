@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오목 게임 - 닉네임 설정</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nickname-container">
+            <h1>🎮 오목 게임</h1>
+            <p>같은 네트워크의 사용자들과 오목을 플레이하세요!</p>
+
+            <div class="nickname-form">
+                <input
+                    type="text"
+                    id="nicknameInput"
+                    placeholder="닉네임을 입력하세요"
+                    maxlength="20"
+                    autofocus
+                >
+                <button id="setNicknameBtn">입장</button>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div class="info-box">
+                <h3>게임 규칙</h3>
+                <ul>
+                    <li>15×15 오목판에서 5개를 먼저 연결하면 승리</li>
+                    <li>흑돌(선공)은 쌍삼 금지 (X 표시 위치에 착수 불가)</li>
+                    <li>백돌(후공)은 쌍삼 허용</li>
+                    <li>턴당 제한 시간 30초</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/nickname.js"></script>
+</body>
+</html>

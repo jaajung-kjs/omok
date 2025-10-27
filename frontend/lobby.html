@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오목 게임 - 대기실</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="lobby-container">
+            <div class="lobby-header">
+                <h1>🎮 오목 게임 대기실</h1>
+                <p>안녕하세요, <strong id="userNickname"></strong>님!</p>
+            </div>
+
+            <div class="lobby-actions">
+                <input
+                    type="text"
+                    id="roomNameInput"
+                    placeholder="방 이름을 입력하세요"
+                    maxlength="30"
+                >
+                <button id="createRoomBtn" class="btn-primary">방 만들기</button>
+            </div>
+
+            <div class="rooms-section">
+                <h2>대기 중인 방 목록</h2>
+                <div id="roomsList" class="rooms-list">
+                    <p class="empty-message">대기 중인 방이 없습니다.</p>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/lobby.js"></script>
+</body>
+</html>
